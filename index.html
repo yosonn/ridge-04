@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f6f1">
+  <meta name="description" content="從山坡果園的一句需求出發，探索稜果 RIDGE 04 四腳採果工作梯的 3D 機構、概念推演與可編輯原型。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="稜果 RIDGE 04 — 山坡採果工作梯">
+  <meta property="og:description" content="人從後方登梯，果實從前方落地。旋轉 3D 模型、調整坡地前腳，看看一籃果實如何回到地面。">
+  <meta property="og:url" content="https://yosonn.github.io/ridge-04/">
+  <meta property="og:image" content="https://yosonn.github.io/ridge-04/media/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="稜果四腳採果工作梯與前置吊籃">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>稜果 RIDGE 04 — 山坡採果工作梯</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#studio">跳至互動模型</a>
+<header>
+  <div class="head wrap">
+    <a href="#top" class="brand" aria-label="回到稜果首頁"><img src="favicon.svg" width="43" height="36" alt="">RIDGE <b>稜果</b></a>
+    <nav id="menu" aria-label="主選單">
+      <a href="#studio">互動模型</a><a href="#process">設計歷程</a><a href="#gallery">產品影像</a><a href="#spec">規格圖面</a>
+    </nav>
+    <a class="get" href="#files"><i data-icon="download"></i>下載中心</a>
+    <button id="hamburger" class="mobile plain" aria-controls="menu" aria-label="開關選單" aria-expanded="false"><i data-icon="menu"></i></button>
+  </div>
+</header>
+<main>
+  <section id="hero" aria-label="產品介紹">
+    <div class="wrap intro">
+      <div class="lead">
+        <div class="eyebrow">ORCHARD PLATFORM LADDER</div>
+        <h1>RIDGE <span>04</span></h1>
+        <h2>稜果<span></span>山坡採果工作梯</h2>
+        <p>人從後方登梯，果實從前方落地。<br>兩支前腳各自伸縮，因應果園裡的高低差。</p>
+        <div class="cta">
+          <a class="solid" href="#studio"><i data-icon="cube"></i>探索 3D 模型</a>
+          <button class="plain" id="clip"><i data-icon="playCircle"></i>播放短片</button>
+        </div>
+      </div>
+      <div class="exhibit">
+        <img id="primary" src="media/hero.webp" alt="稜果四腳採果工作梯的完整立體外觀" fetchpriority="high">
+      </div>
+      <div class="heroBar">
+        <a href="#studio" class="skipdown"><i data-icon="down"></i>向下探索</a>
+        <div class="slides">
+          <span id="caption" aria-live="polite">整體外觀</span>
+          <span class="counter"><b id="number">01</b><span class="progress"></span>04</span>
+          <button class="circle" id="prev" aria-label="上一個視角"><i data-icon="left"></i></button>
+          <button class="circle" id="next" aria-label="下一個視角"><i data-icon="right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap pad" id="explore">
+    <div class="sectionHead appear">
+      <div><div class="eyebrow">3D EXPLORER</div><h2>拆開看，動手試。</h2></div>
+      <p>拖曳旋轉，滾輪或雙指縮放，右鍵或雙指平移。<br>點一下模型上的零件，就能查看設計細節。</p>
+    </div>
+    <div class="lab" id="studio">
+      <div class="modes" role="group" aria-label="互動主題">
+        <button data-mode="inspect" aria-pressed="true"><i data-icon="cube"></i>機構分解</button>
+        <button data-mode="terrain" aria-pressed="false"><i data-icon="slope"></i>坡地調整</button>
+        <button data-mode="lift" aria-pressed="false"><i data-icon="lift"></i>採果運送</button>
+      </div>
+      <div class="stage">
+        <div id="view"></div>
+        <div id="pins" hidden>
+          <button data-part="deck" data-target="deck">工作平台</button>
+          <button data-part="wheel" data-target="pulley">定滑輪</button>
+          <button data-part="lock" data-target="foot">獨立前腳</button>
+        </div>
+        <div id="loading" role="status"><img src="media/hero.webp" alt="模型靜態備覽圖" loading="lazy"><span>準備立體模型中…</span></div>
+        <div id="viewbar">
+          <button class="circle" id="zoomin" aria-label="放大" title="放大"><i data-icon="plus"></i></button>
+          <button class="circle" id="zoomout" aria-label="縮小" title="縮小"><i data-icon="minus"></i></button>
+          <button class="circle" id="home" aria-label="恢復視角" title="恢復視角"><i data-icon="home"></i></button>
+          <button class="circle" id="full" aria-label="切換全螢幕" title="切換全螢幕"><i data-icon="expand"></i></button>
+        </div>
+        <button id="orbit" aria-label="自動旋轉" class="plain"><i data-icon="spin"></i><span>自動旋轉</span></button>
+        <div id="hint" aria-live="polite" hidden><b></b><span></span><button class="plain" aria-label="關閉零件說明"><i data-icon="x"></i></button></div>
+        <div id="loading2" role="status" hidden>載入果園情境中…</div>
+        <div id="legend" hidden><span>著地點</span><span>離地點</span><span>假設重心</span></div>
+      </div>
+      <div class="panel" id="inspect">
+        <h3>結構與機構</h3>
+        <div class="options views" role="group" aria-label="模型視角">
+          <button data-view="entry">登梯面</button><button data-view="side">側面</button><button data-view="front">運果面</button>
+          <button data-view="foot">伸縮腳</button><button data-view="deck">平台</button><button data-view="pulley">滑輪</button>
+        </div>
+        <button id="explode" aria-pressed="false" class="solid"><i data-icon="layers"></i><span>爆炸分解</span></button>
+        <div class="pair"><button class="plain" id="gate"><i data-icon="gate"></i><span>開啟出入口</span></button>
+          <button class="plain" id="auto"><i data-icon="playCircle"></i><span>機構巡覽</span></button>
+        </div>
+        <h4>顯示組件</h4>
+        <div class="checks">
+          <label><input type="checkbox" checked value="legs">前腳組</label>
+          <label><input type="checkbox" checked value="stairs">梯身踏階</label>
+          <label><input type="checkbox" checked value="deck">工作平台</label>
+          <label><input type="checkbox" checked value="rail">護欄入口</label>
+          <label><input type="checkbox" checked value="hoist">滑輪捲筒</label>
+          <label><input type="checkbox" checked value="cargo">繩索果籃</label>
+        </div>
+      </div>
+      <div class="panel" id="terrain" hidden>
+        <div class="options" role="group" aria-label="地形情境"><button data-scene="flat">平地</button><button data-scene="slope">順坡</button><button data-scene="ridge">高低差</button></div>
+        <label class="range">縱向坡度 <output for="grade"></output><input aria-label="縱向坡度百分比" type="range" id="grade" min="0" max="22" step=".5"></label>
+        <label class="range">右側多降 <output for="split"></output><input aria-label="右側多降毫米數" type="range" id="split" min="-160" max="160" step="5"></label>
+        <div class="pair"><h4>前腳垂直伸量</h4><button class="plain" id="level">試算貼合<i data-icon="right"></i></button></div>
+        <label class="range">左前腳 <output for="left"></output><input aria-label="左前腳伸量毫米數" type="range" id="left" min="0" max="400"></label>
+        <label class="range">右前腳 <output for="right"></output><input aria-label="右前腳伸量毫米數" type="range" id="right" min="0" max="400"></label>
+        <label class="snap"><input id="snap" type="checkbox">比對 50 mm 鎖銷孔距</label>
+        <div class="stats"><div>平台俯仰<b id="angle"></b></div><div>接觸點<b id="count"></b></div><div>最大離地<b id="gap"></b></div></div>
+        <details><summary>如何解讀示意數字</summary><p>左右由登梯者面向果樹判定。坡度是高差與水平距離的百分比，右側多降以 1.7 m 投影距離計。以後腳連線為轉軸，轉到第一支前腳接觸地面，正角代表前緣抬高。</p><p>試算以連續伸量求解，介於孔位時鎖銷外移、扣環隱藏。勾選孔距比對會將伸量和新試算值取到最近的 50 mm，可能仍有懸空或傾角。綠線連接離地不足 0.5 mm 的足心，未檢查足墊整面、碰撞或沉陷。重心假設梯 32、成人 65、果籃 5 kg，詳見報告。數字不代表安全界限。</p></details>
+      </div>
+      <div class="panel" id="lift" hidden>
+        <h3>果實的回程</h3>
+        <div class="options" role="group" aria-label="採收情境"><button data-harvest="plain">平地機構</button><button data-harvest="orchard">坡地採果</button><button data-view="pulley">滑輪特寫</button></div>
+        <p id="story">裝籃後，前置滑輪讓果籃在兩支前腳之間垂降。</p>
+        <label class="range">果籃下降進度 <output for="drop"></output><input id="drop" aria-label="果籃下降進度" type="range" min="0" max="1000" value="0"></label>
+        <div class="pair"><button class="solid" id="lower"><i data-icon="down"></i>下降</button><button class="solid" id="raise"><i data-icon="up"></i>回升</button></div>
+        <div class="pair transport">
+          <button class="plain" id="pause" disabled><i data-icon="pause"></i><span>暫停</span></button>
+          <button class="plain" id="reset"><i data-icon="home"></i>重設</button>
+          <select aria-label="播放速度" id="speed"><option value=".5">0.5×</option><option selected value="1">1.0×</option><option value="2">2.0×</option></select>
+        </div>
+        <button class="outline" id="cycle"><i data-icon="playCircle"></i>播放往返流程</button>
+        <p class="small">呈現固定姿勢、繩長與輪軸轉角的關係。往返保留同一籃水果，未模擬卸果、煞車或擺動。</p>
+      </div>
+    </div>
+    <p class="notice"><i data-icon="info"></i>概念模型與運動學示意，尚未驗證。請勿依此攀爬、承重、吊運或選擇作業坡度。</p>
+  </section>
+  <section id="features" aria-label="機構設計重點">
+    <figure>
+      <img src="media/foot.webp" loading="lazy" alt="前腳套管與橙色鎖銷">
+      <img src="media/deck.webp" loading="lazy" alt="平台與內開雙扇門" hidden>
+      <img src="media/pulley.webp" loading="lazy" alt="前欄滑輪、捲筒與導果槽" hidden>
+    </figure>
+    <div class="fieldNotes appear">
+      <div class="eyebrow">FIELD NOTES</div>
+      <h2>一棵果樹，三個難題。</h2>
+      <div class="field">
+        <button aria-expanded="true"><span>01</span>腳下的坡，不只一個方向。</button>
+        <div>
+          <p>同一台梯子，左前腳可能踩在土丘，右前腳卻遇到凹地。兩側的伸縮內管各自移動，橙色套環標出鎖銷位置。四個足心能否同時著地，取決於地形和行程。</p>
+          <a href="#studio" data-demo="terrain">試算左右高低差<i data-icon="right"></i></a>
+        </div>
+      </div>
+      <div class="field">
+        <button aria-expanded="false"><span>02</span>雙腳站定後，身體還要轉向。</button>
+        <div hidden>
+          <p>六道踏階通往一個加寬的平台，腳下由九片防滑板組成。入口拆成兩扇內開門，留出轉身與進出的空間。人體活動範圍仍待實體模型檢查。</p>
+          <a href="#studio" data-demo="gate">轉動雙扇門<i data-icon="right"></i></a>
+        </div>
+      </div>
+      <div class="field">
+        <button aria-expanded="false"><span>03</span>採下的果實，怎麼回到地面？</button>
+        <div hidden>
+          <p>前欄下的導果槽把果實帶到籃口。繩子跨過短臂上的定滑輪，讓整籃水果沿前腳之間下降。籃子擺動、煞車與果實碰傷是下一輪測試重點。</p>
+          <a href="#studio" data-demo="lift">觀看果籃往返<i data-icon="right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="process" class="pad">
+    <div class="wrap">
+      <div class="sectionHead appear">
+        <div><div class="eyebrow">DESIGN PROCESS</div><h2>讓果實走另一條路。</h2></div>
+        <p>採果要用雙手，下梯也要。如何讓果農在高低不一的地面取得站位，又能少一趟抱著水果下梯的往返？</p>
+      </div>
+      <div class="concepts">
+        <article><img src="media/a.svg" loading="lazy" alt="側臂折梯方案草圖"><h3>A　側臂折梯</h3><p>螺桿調腳，側臂避開攀登路線。收折後緊湊，但吊點偏到單側，果籃擺動會拉大偏心距。</p></article>
+        <article><img src="media/b.svg" loading="lazy" alt="雙軌塔架方案草圖"><h3>B　雙軌塔架</h3><p>寬支腿與兩道垂直導軌限制吊籃擺動。代價是整體寬度、零件數量與果樹之間的搬移負擔。</p></article>
+        <article><img src="media/c.svg" loading="lazy" alt="前置短臂方案草圖"><h3>C　前置短臂 <span>採用</span></h3><p>將吊點移到兩前腳之間，縮短側向力臂。後方保留出入口，兩支前腳分別對應足下高差。</p></article>
+      </div>
+      <div class="study">
+        <img src="media/orchard.webp" alt="果園坡地中的成人採收姿勢與平台、樹枝的相對位置" loading="lazy">
+        <div>
+          <details open><summary>從果園梯到工作平台</summary><p><a href="https://www.hasegawa-kogyo.co.jp/product/GSC" target="_blank" rel="noopener">長谷川 GSC</a> 採三點支撐，<a href="https://www.hasegawa-kogyo.co.jp/product/RYZ" target="_blank" rel="noopener">RYZ</a> 讓梯腳分段伸縮，<a href="https://www.tubesca-comabi.com/en/p/veloce-guardrail-with-straps" target="_blank" rel="noopener">Tubesca Veloce</a> 把護欄整合進工作平台。稜果保留需求中的四腳，必須額外處理第四點懸空的問題。</p></details>
+          <details><summary>站姿、入口與採收距離</summary><p>平台從踏階擴大到 760 × 650 mm。單扇門迴轉半徑超過平台深度，因此後方改成兩扇內開門。前欄下方另加導果槽，縮短把果實送進籃口的距離。</p><p>畫面中的成人僅供比例參考。護欄會不會妨礙伸手、門片會否撞到膝部，仍須用不同身高的全尺寸模型檢查。</p></details>
+          <details><summary>地面、落果與失效風險</summary><p>接地不代表承載均勻。濕土可能下陷，鎖銷可能未穿透，橫向拉力與晃動也可能改變支撐狀態。須先用無人配重驗證抗滑、傾覆、鎖定、制動及吊籃落地衝擊。</p><p>台灣<a href="https://laws.mol.gov.tw/FLAW/FLAWDOC01.aspx?flno=230&amp;id=FL015021" target="_blank" rel="noopener">《職業安全衛生設施規則》第 230 條</a>禁止雇主讓勞工站在合梯頂板作業。本案分類與適用規範待專業審查。</p></details>
+          <a class="textlink" href="files/report.pdf" target="_blank" rel="noopener">閱讀完整研究與風險分析<i data-icon="out"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="gallery" class="wrap pad">
+    <div class="sectionHead appear">
+      <div><div class="eyebrow">MOTION &amp; DETAILS</div><h2>從整體到一枚插銷。</h2></div>
+      <p>短片與圖集都來自同一套產品模型。<br>果園場景為數位合成，呈現比例與操作構想。</p>
+    </div>
+    <video controls playsinline preload="none" poster="media/angle.webp" aria-label="稜果機構展示短片" src="media/film.mp4"></video>
+    <div id="photos"></div>
+  </section>
+  <section id="spec" class="pad">
+    <div class="wrap">
+      <div class="sectionHead appear">
+        <div><div class="eyebrow">DESIGN SPECIFICATION</div><h2>尺寸、材料與製造。</h2></div>
+        <p>以下尺寸是可修改的設計假設。<br>結構、接合方式和成本仍需打樣與詢價。</p>
+      </div>
+      <div class="study">
+        <div class="drawing">
+          <img src="media/front.webp" alt="正面視圖" loading="lazy"><img src="media/side.webp" alt="側面視圖" loading="lazy">
+          <a href="files/drawings.pdf" target="_blank" rel="noopener" class="textlink">開啟正投影與尺寸圖<i data-icon="out"></i></a>
+        </div>
+        <div class="specText">
+          <dl><dt>平台外形</dt><dd>760 × 650 mm</dd><dt>平地平台高度</dt><dd>1,400 mm</dd><dt>前腳垂直調節量</dt><dd>0 – 400 mm</dd><dt>前後足心距離（收短）</dt><dd>1,700 mm</dd></dl>
+          <details open><summary>色彩與材料</summary><div class="swatches"><span>林綠</span><span>鋁銀</span><span>果橙</span></div><p id="cmf">鋁製主結構搭配深綠框架。鎖定與運送部件以果橙標示，將操作位置從大面積金屬中分離出來。</p></details>
+          <details><summary>零件與估算依據</summary><p id="cost"></p><a class="textlink" href="files/bom.csv" download>下載零件清單與估算<i data-icon="download"></i></a></details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="files" class="pad">
+    <div class="wrap">
+      <div class="sectionHead appear">
+        <div><div class="eyebrow">DESIGN ARCHIVE</div><h2>下載中心</h2></div>
+        <p>從 STEP 實體、建模原始碼到圖面與簡報，<br>選一個適合你的起點，繼續修改這台梯子。</p>
+      </div>
+      <div class="package">
+        <a href="https://github.com/yosonn/ridge-04/archive/refs/heads/main.zip" class="outline"><i data-icon="download"></i>整站離線包（含下載檔）</a>
+        <p>解壓縮後開啟 <b>index.html</b>，即可在電腦離線操作。<br>若只需要單一格式，請從下方選擇。</p>
+      </div>
+      <div id="archive"></div>
+      <p class="notice"><i data-icon="info"></i>全套資料僅供概念設計研究。未經驗證，禁止攀爬、承重、吊運或直接量產。</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><b>RIDGE 04　稜果</b><span>工業設計概念研究</span><a href="#top">回到頂端<i data-icon="up"></i></a></div></footer>
+<dialog id="lightbox">
+  <button class="circle" id="close" aria-label="關閉"><i data-icon="x"></i></button>
+  <img alt="" id="photo"><div class="viewerbar"><button class="circle" id="prevImg" aria-label="上一張"><i data-icon="left"></i></button><span></span><button class="circle" id="nextImg" aria-label="下一張"><i data-icon="right"></i></button></div>
+</dialog>
+</body>
+</html>
